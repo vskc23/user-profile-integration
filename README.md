@@ -1,25 +1,66 @@
 # User Profile Integration
 
-This project is a fully functional Spring Boot application that provides REST endpoints for user registration, image upload (via Imgur), and secure authentication. It is built with a three-layer architecture (Controller, Service, Repository) and includes production-grade logging, unit tests, and exception handling.
+A fully functional **Spring Boot** application that provides REST endpoints for user registration, image upload (via Imgur), and secure authentication. Built with a clean three-layer architecture (Controller, Service, Repository) and includes production-grade logging, unit tests, and exception handling.
 
-## 1. Running the Application
+## Table of Contents
 
-### Clone the Repository
-Clone the project from GitHub.
+- [Overview](#overview)
+- [Tech Stack](#tech-stack)
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Clone the Repository](#clone-the-repository)
+  - [Install Dependencies](#install-dependencies)
+  - [Configure Environment Variables](#configure-environment-variables)
+  - [Run the Application](#run-the-application)
+  - [Swagger UI](#swagger-ui)
+- [Architecture](#architecture)
+- [Key Features](#key-features)
+- [Possible Improvements](#possible-improvements)
+- [Screenshots](#screenshots)
+
+## Overview
+
+This project meets the provided requirements and follows industry best practices for a Spring Boot REST API, including secure authentication, DTO-based data exchange, structured logging, and automated testing.
+
+## Tech Stack
+
+| Category | Technology |
+|---|---|
+| Language | Java 17 |
+| Framework | Spring Boot |
+| Build Tool | Maven |
+| Persistence | Spring Data JPA + H2 (in-memory) |
+| Security | Spring Security + BCrypt |
+| Logging | Log4j2 |
+| Image Hosting | Imgur API |
+| API Docs | Swagger / OpenAPI |
+| IDE | IntelliJ IDEA |
+
+## Getting Started
 
 ### Prerequisites
+
 - Java 17
 - Maven
 
-### Dependencies
-All required dependencies are defined in the `pom.xml`. Run the following command to download them and build the project:
+### Clone the Repository
+
+```bash
+git clone https://github.com/vskc23/user-profile-integration.git
+cd user-profile-integration
+```
+
+### Install Dependencies
+
+All required dependencies are defined in `pom.xml`. Download them and build the project with:
 
 ```bash
 mvn clean install
 ```
 
-### Environment Variables
-Create a `.env` file (not checked into version control) in the project root (next to the `pom.xml`) with the following content:
+### Configure Environment Variables
+
+Create a `.env` file (excluded from version control via `.gitignore`) in the project root, next to `pom.xml`:
 
 ```ini
 IMGUR_CLIENT_ID=your-imgur-client-id
@@ -28,82 +69,59 @@ IMGUR_UPLOAD_URL=https://api.imgur.com/3/upload
 IMGUR_DELETE_URL=https://api.imgur.com/3/image/
 ```
 
-The `.env` file is excluded via `.gitignore`. Replace the placeholders with your actual credentials.
+Replace the placeholders with your actual Imgur credentials.
 
-### Running the Application
-Start the application with:
+### Run the Application
 
 ```bash
 mvn spring-boot:run
 ```
 
-For more detailed output, you may add `-X` to your Maven command.
+> Tip: Add `-X` to the Maven command for more detailed/debug output.
 
 ### Swagger UI
-Once the application is running, you can access Swagger at:
 
-```bash
+Once the application is running, access the interactive API docs at:
+
+```
 http://localhost:8080/swagger-ui/index.html
 ```
 
-## 2. Project Overview
-This project meets the provided requirements and follows industry best practices:
+## Architecture
 
-### Development Environment:
-Developed using IntelliJ IDEA with Git for version control.
+The project implements a three-layer architecture:
 
-### Architecture:
-Implements a three-layer architecture:
-- **Controller**: Exposes REST endpoints.
-- **Service**: Contains business logic, including secure authentication and external Imgur API integration.
-- **Repository**: Manages data persistence using JPA with an in-memory H2 database.
+- **Controller** — Exposes REST endpoints.
+- **Service** — Contains business logic, including secure authentication and external Imgur API integration.
+- **Repository** — Manages data persistence using JPA with an in-memory H2 database.
 
-### Data Transfer Objects:
-Uses request and response DTOs to ensure only relevant data is exchanged, with sensitive details (such as passwords) excluded from responses.
+## Key Features
 
-### Logging:
-Logging is implemented using Log4j2, providing production-grade logs at key operations (e.g., user registration, image upload, image deletion).
+- **DTOs** — Request/response DTOs ensure only relevant data is exchanged; sensitive fields (like passwords) are excluded from responses.
+- **Logging** — Log4j2 provides production-grade logs for key operations (user registration, image upload, image deletion).
+- **Security**
+  - Passwords are securely encoded using BCrypt.
+  - Authorization is enforced on protected endpoints.
+  - Swagger UI itself requires authentication.
+- **Environment Configuration** — Sensitive properties (e.g., Imgur credentials) are externalized via a `.env` file.
+- **Testing & Exception Handling**
+  - Unit tests cover core functionality and error scenarios.
+  - Custom exception handling, e.g. `UserNotFoundException`.
 
-### Security:
-Secure authentication has been implemented and tested.
-- User passwords are securely encoded using BCrypt.
-- Endpoints requiring authorization enforce security.
+## Possible Improvements
 
-### Environment Configuration:
-All sensitive properties (e.g., Imgur client credentials) are externalized into environment variables using a `.env` file.
+- Add a dedicated controller for image handling.
+- Additional enhancements as needed.
 
-### Testing & Exception Handling:
-- Unit tests cover core functionality and error scenarios.
-- Added important exception handling such as USerNotFoundException.
+## Screenshots
 
-### Additional Features
-
-1. Added authentication for Swagger.
-2. Ensured sensitive details such as passwords are hidden in the registration response DTO.
-3. Possible improvements include adding a specific controller for image handling and other enhancements.
-
-### Images
-
-1. **User Creation**
-   ![User Creation](Images/user_creation.png)
-
-2. **Swagger**
-   ![Swagger](Images/swagger.png)
-
-3. **Authentication Prompt**
-   ![Authentication Prompt](Images/authentication_prompt.png)
-
-4. **Added 2 Images**
-   ![Image 1](Images/added2Images.png)
-
-5. **Get User**
-   ![Get User](Images/getUser.png)
-
-6. **Logs**
-   ![Logs](Images/logs.png)
-
-7. **Imgur Link Verification**
-   ![Imgur Link Verification](Images/imgur_verification.png)
-
-8. **Deletion**
-   ![Deletion](Images/png.png)
+| Feature | Preview |
+|---|---|
+| User Creation | ![User Creation](Images/user_creation.png) |
+| Swagger | ![Swagger](Images/swagger.png) |
+| Authentication Prompt | ![Authentication Prompt](Images/authentication_prompt.png) |
+| Added 2 Images | ![Image 1](Images/added2Images.png) |
+| Get User | ![Get User](Images/getUser.png) |
+| Logs | ![Logs](Images/logs.png) |
+| Imgur Link Verification | ![Imgur Link Verification](Images/imgur_verification.png) |
+| Deletion | ![Deletion](Images/png.png) |
