@@ -125,3 +125,7 @@ The project implements a three-layer architecture:
 | Logs | ![Logs](Images/logs.png) |
 | Imgur Link Verification | ![Imgur Link Verification](Images/imgur_verification.png) |
 | Deletion | ![Deletion](Images/png.png) |
+
+---
+
+_This README was updated with the help of an AI agent._
